@@ -8,6 +8,8 @@ import tempfile
 from pathlib import Path
 from string import Template
 
+import build_lab
+
 CONFIG = Path(__file__).resolve().parent / "config"
 HEADS = {
     "chain2": ("strata-v5", 2),
@@ -144,6 +146,54 @@ def required(config, models):
         yield models / DRAFT
 
 
+GROUPED = {
+    "STRATA_SIDE_MIXER": "2",
+    "STRATA_Q4I_GROUP": "1",
+    "STRATA_GDN_QZ_GROUP": "1",
+}
+POLICIES = {
+    "cost3": {"STRATA_SPEC_COST": "1"},
+    "cost4": {"STRATA_SPEC_COST": "1"},
+    "branch": GROUPED,
+    "fused": {
+        **GROUPED,
+        "STRATA_HC_UPMIX": "1",
+        "STRATA_QSA_ROWS": "1",
+        "STRATA_GU_SWIGLU": "1",
+        "STRATA_B6_MMVQ_ROWS": "1",
+        "STRATA_ATTN_DAILY": "1",
+        "STRATA_GR_UP75": "1",
+    },
+    "headpipe": {"STRATA_MTP_ATTN_PIPE": "1", "STRATA_MTP_HIGH_PRIO": "1"},
+}
+
+
+def apply_policy(config, name):
+    config["env"].update(POLICIES[name])
+    if name == "cost4":
+        args = config["args"]
+        args[args.index("--spec") + 1] = "4"
+        config["plan"]["spec"] = 4
+
+
+def projection(config, directory, replacement):
+    """Only the separate test binary consumes an extra local projection."""
+    root = directory.resolve()
+    binary = root / "strata"
+    reference = root / "runtime.q4"
+    if build_lab.digest(reference) != build_lab.REFERENCE:
+        raise ValueError("Wrong v5 reference")
+    if build_lab.digest(binary) != (root / "binary.sha256").read_text().strip():
+        raise ValueError("Experimental binary changed since build")
+    candidate = replacement.resolve() if replacement else reference
+    if not candidate.is_file() or candidate.stat().st_size != 2048 * 64 * 18:
+        raise ValueError("Expected a 2048 by 2048 Q4_0 projection")
+    config["exe"] = str(binary)
+    config["env"].update(
+        STRATA_LAB_FC_REFERENCE=str(reference), STRATA_LAB_FC_REPLACEMENT=str(candidate)
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", choices=PROFILES, nargs="?", default="lookup16")
@@ -155,13 +205,32 @@ def main():
         action="store_true",
         help="Check paths and exit before loading anything",
     )
+    parser.add_argument("--lab", type=Path, help="Directory created by build_lab.py")
+    parser.add_argument(
+        "--projection",
+        type=Path,
+        help="Optional local v5 Q4_0 draft embedding projection",
+    )
+    parser.add_argument(
+        "--policy", choices=POLICIES, help="One experimental chain3-observed variation"
+    )
     opts = parser.parse_args()
+    if opts.policy and (opts.profile != "chain3-observed" or opts.lab):
+        parser.error("Use --policy with unmodified chain3-observed weights")
+    if opts.projection and not opts.lab:
+        parser.error("--projection requires --lab")
+    if opts.lab and opts.profile != "chain3-observed":
+        parser.error("The projection experiment requires chain3-observed")
     strata, models = opts.strata.resolve(), opts.models.resolve()
     with tempfile.TemporaryDirectory(prefix="qwen4-") as tmp:
         run = Path(tmp)
         if opts.profile == "chain3-short":
             link_short_head(models, run)
         config = profile(opts.profile, strata, models, run, opts.port)
+        if opts.policy:
+            apply_policy(config, opts.policy)
+        if opts.lab:
+            projection(config, opts.lab, opts.projection)
         missing = [str(p) for p in required(config, models) if not p.is_file()]
         if missing:
             parser.error("Missing files\n" + "\n".join(missing))

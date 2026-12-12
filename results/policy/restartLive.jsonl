@@ -1,0 +1,1 @@
+{"case": "cold", "i": 0, "wall": 10.941, "prompt": 40, "cached": 0, "pms": 219.0, "out": 33, "dms": 310.0, "tps": 106.5, "draft": 27, "accepted": 20, "hash": "da4ea2a5506f26", "finish": "stop", "ok": true, "suite": "cold", "profile": "control", "run": "restartLive"}

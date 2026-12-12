@@ -11,3 +11,7 @@ __pycache__/
 models/
 runs/
 strata-nvfp4/
+
+# A draft projection build contains derived weights and compiler output.
+*.q4
+projection-lab/

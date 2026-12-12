@@ -1,0 +1,12 @@
+{"name": "refA", "profile": "control", "mode": "speed"}
+{"name": "costA", "profile": "cost3", "mode": "speed"}
+{"name": "cost4A", "profile": "cost4", "mode": "speed"}
+{"name": "refB2", "profile": "control", "mode": "speed"}
+{"name": "baseQ", "profile": "q4", "mode": "full", "min_free_mib": 759, "peak_power_w": 55.93, "peak_temperature_c": 68.79, "expert_gib_s": 4.26, "projection_sha256": "d772d2a5277a6d43be6dc8f165ab8f0d883ae4252379d9c85fff02551322dbf4", "projection_nmse": 0.006546039782757999, "nonzero": 3687556}
+{"name": "randQ", "profile": "random_17", "mode": "full", "min_free_mib": 287, "peak_power_w": 56.09, "peak_temperature_c": 67.33, "expert_gib_s": 3.63, "projection_sha256": "d0775dba4ee14678351615e73c8fd486c3315ec7b6bf04366f71e40b028719fb", "projection_nmse": 0.005099746710952828, "nonzero": 3669440}
+{"name": "genQ", "profile": "genetic_17", "mode": "full", "min_free_mib": 759, "peak_power_w": 55.87, "peak_temperature_c": 67.01, "expert_gib_s": 2.94, "projection_sha256": "681275637c9ecb09ac68caa7be4b29e102e0f080450909fdc2dfcb95169ccd0a", "projection_nmse": 0.00509926869223326, "nonzero": 3667111}
+{"name": "endQ", "profile": "q4", "mode": "full", "min_free_mib": 759, "peak_power_w": 56.29, "peak_temperature_c": 67.3, "expert_gib_s": 3.44, "projection_sha256": "d772d2a5277a6d43be6dc8f165ab8f0d883ae4252379d9c85fff02551322dbf4", "projection_nmse": 0.006546039782757999, "nonzero": 3687556}
+{"name": "gpuA", "profile": "branch", "mode": "speed", "min_free_mib": 761, "peak_power_w": 56.43, "peak_temperature_c": 66.98, "expert_gib_s": 5.11}
+{"name": "gpuB", "profile": "fused", "mode": "speed", "min_free_mib": 763, "peak_power_w": 56.21, "peak_temperature_c": 68.42, "expert_gib_s": 3.73}
+{"name": "gpuC", "profile": "headpipe", "mode": "speed", "min_free_mib": 759, "peak_power_w": 56.05, "peak_temperature_c": 66.87, "expert_gib_s": 3.22}
+{"name": "gpuEnd", "profile": "control", "mode": "speed", "min_free_mib": 761, "peak_power_w": 56.05, "peak_temperature_c": 66.98, "expert_gib_s": 3.84}

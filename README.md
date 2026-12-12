@@ -2,7 +2,9 @@
 
 I ran **Qwen4-35B-A3B** on an 8 GB laptop GPU with 64 GB of system RAM. I kept a 131,072-token context and measured what changed when I deferred image loading and let Strata reuse longer stretches of text from the prompt.
 
-**128.00 tok/s across five tasks, with four cold replies below 10 seconds.** With the extra retest included, `chain3-observed` improved pooled decode speed by 6.2% over the 120.48 tok/s control. A short first reply took 6.825 to 9.528 seconds on a running server with unloaded weights and ordinary filesystem caches. Minimum observed free VRAM in the second round fell to 760 MiB.
+**127.06 tok/s over 105 requests, with 11 of 13 measured cold replies under 10 seconds.** The `chain3-observed` profile improved pooled decode speed by 5.46% over the 120.48 tok/s baseline. The fastest 15-request run reached 132.86 tok/s. Sampled generation fell 1.06% to 108.14 tok/s. A short first reply took 6.825 to 10.941 seconds on a running server with unloaded weights and ordinary filesystem caches.
+
+**Does improving the draft model make the engine faster?** Two trained Q4 projections cut held-out projection error by about 22%. Both missed the startup target. I kept the original head. [The projection study](DRAFTS.md) includes response checks, GPU settings, memory readings and [all 12 runs](results/policy/runs.csv).
 
 **Asking several questions about one document?** The [local client](ask_document.py) marks the end of the shared text for Strata. For 4,127-token prompts, the average follow-up fell from 2.69 to 0.29 seconds. [The retest](FOLLOWUP.md) includes the longer prompts, one cache miss, all the formatting checks and the slower configurations.
 
@@ -38,6 +40,10 @@ python3 retune.py
 python3 followup.py
 python3 prefix_bench.py
 python3 format_bench.py
+python3 policy.py
+python3 policy.py --pooled
+python3 policy.py --starts
+python3 cold_bench.py
 python3 -m unittest discover -s tests
 ```
 

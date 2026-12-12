@@ -42,7 +42,7 @@ def api(port, route, data=None):
         return json.load(resp)
 
 
-def trial(port, case, i, prompt, limit, params, check=None):
+def trial(port, case, i, prompt, limit, params, check=None, *, send=None):
     metrics = api(port, "metrics")
     live = metrics["live"]
     if live["queued"] or live["state"] not in ("unloaded", "idle"):
@@ -60,7 +60,7 @@ def trial(port, case, i, prompt, limit, params, check=None):
         **params,
     }
     t = time.monotonic()
-    reply = api(port, "v1/chat/completions", payload)
+    reply = (send or api)(port, "v1/chat/completions", payload)
     elapsed = time.monotonic() - t
     a = reply["timings"]
     choice = reply["choices"][0]
