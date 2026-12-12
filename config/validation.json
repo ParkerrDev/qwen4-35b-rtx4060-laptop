@@ -1,0 +1,352 @@
+[
+  {
+    "name": "boxes",
+    "category": "numeric",
+    "test": "exact",
+    "prompt": "A box holds 8 pens. How many full boxes can 94 pens fill? Give only the integer.",
+    "expected": "11",
+    "limit": 280
+  },
+  {
+    "name": "shipping",
+    "category": "numeric",
+    "test": "exact",
+    "prompt": "45 chargers ship in cartons that fit up to 7 each. Reply only with the minimum carton count.",
+    "expected": "7",
+    "limit": 280
+  },
+  {
+    "name": "measure",
+    "category": "numeric",
+    "test": "exact",
+    "prompt": "How many seconds are in 2 minutes and 18 seconds? Answer with digits alone.",
+    "expected": "138",
+    "limit": 280
+  },
+  {
+    "name": "credits",
+    "category": "numeric",
+    "test": "exact",
+    "prompt": "My balance was -15 and I deposited 7. What is my new balance? Reply with just the signed number.",
+    "expected": "-8",
+    "limit": 280
+  },
+  {
+    "name": "flight",
+    "category": "numeric",
+    "test": "exact",
+    "prompt": "How many minutes elapse between 06:42 and 07:31 on the same morning? Only the number.",
+    "expected": "49",
+    "limit": 280
+  },
+  {
+    "name": "total",
+    "category": "numeric",
+    "test": "exact",
+    "prompt": "At a concert 6 rows seat 24 each. If 17 seats are empty, how many are occupied? One integer only.",
+    "expected": "127",
+    "limit": 280
+  },
+  {
+    "name": "due",
+    "category": "numeric",
+    "test": "exact",
+    "prompt": "A bill for 250 dollars is discounted by 12 percent. Respond with just the amount due as an integer.",
+    "expected": "220",
+    "limit": 280
+  },
+  {
+    "name": "middle",
+    "category": "numeric",
+    "test": "exact",
+    "prompt": "Give the median of 7, 16, 2, 5, 12 as one integer.",
+    "expected": "7",
+    "limit": 280
+  },
+  {
+    "name": "drawer",
+    "category": "language",
+    "test": "exact",
+    "prompt": "抽屉编号是 R08，桌子编号是 R80。只输出抽屉编号。",
+    "expected": "R08",
+    "limit": 280
+  },
+  {
+    "name": "cabin",
+    "category": "language",
+    "test": "exact",
+    "prompt": "蓝色小屋在北边，红色小屋在南边。只用一个汉字回答蓝色小屋在哪个方向。",
+    "expected": "北",
+    "limit": 280
+  },
+  {
+    "name": "bus",
+    "category": "language",
+    "test": "exact",
+    "prompt": "バスは B05、電車は B50 です。バスの番号だけを出力してください。",
+    "expected": "B05",
+    "limit": 280
+  },
+  {
+    "name": "slot",
+    "category": "language",
+    "test": "exact",
+    "prompt": "La ranura vieja era 87A y la nueva es 78B. Devuelve únicamente el identificador de la nueva ranura.",
+    "expected": "78B",
+    "limit": 280
+  },
+  {
+    "name": "route",
+    "category": "language",
+    "test": "exact",
+    "prompt": "Le colis est passé par A17 avant de rejoindre F42. Réponds uniquement avec le code de sa première étape.",
+    "expected": "A17",
+    "limit": 280
+  },
+  {
+    "name": "bus-stop",
+    "category": "language",
+    "test": "exact",
+    "prompt": "Die Haltestelle ist K09, die Linie ist K90. Antworte nur mit dem Code der Haltestelle.",
+    "expected": "K09",
+    "limit": 280
+  },
+  {
+    "name": "car",
+    "category": "language",
+    "test": "exact",
+    "prompt": "O carro verde tem a placa LK-08, o azul tem LK-80. Retorne apenas a placa do verde.",
+    "expected": "LK-08",
+    "limit": 280
+  },
+  {
+    "name": "locker",
+    "category": "language",
+    "test": "exact",
+    "prompt": "Il codice del mio armadietto è 00276. Scrivi solo il codice.",
+    "expected": "00276",
+    "limit": 280
+  },
+  {
+    "name": "serial",
+    "category": "literal",
+    "test": "exact",
+    "prompt": "Label A contains [000946]. Label B contains [94600]. Return the contents of A without brackets, exactly.",
+    "expected": "000946",
+    "limit": 280
+  },
+  {
+    "name": "slug",
+    "category": "literal",
+    "test": "exact",
+    "prompt": "The slug for this page is film-grain_V2. Output only the slug, case sensitive.",
+    "expected": "film-grain_V2",
+    "limit": 280
+  },
+  {
+    "name": "field",
+    "category": "literal",
+    "test": "exact",
+    "prompt": "Print the single value between <id> and </id> here. <id>plan.9+ops</id>",
+    "expected": "plan.9+ops",
+    "limit": 280
+  },
+  {
+    "name": "hex",
+    "category": "literal",
+    "test": "exact",
+    "prompt": "Copy the stylesheet color #7fB2Ee exactly and output nothing else.",
+    "expected": "#7fB2Ee",
+    "limit": 280
+  },
+  {
+    "name": "filename",
+    "category": "literal",
+    "test": "exact",
+    "prompt": "Files are report.ts and report.test.ts. Output only the exact test file name.",
+    "expected": "report.test.ts",
+    "limit": 280
+  },
+  {
+    "name": "key",
+    "category": "literal",
+    "test": "exact",
+    "prompt": "Between the angle brackets is a key. <Ab:19-X_y> Output just the key.",
+    "expected": "Ab:19-X_y",
+    "limit": 280
+  },
+  {
+    "name": "folder",
+    "category": "literal",
+    "test": "exact",
+    "prompt": "The destination is \"Media/2026/Scene 3\". Return only that path, without quotes.",
+    "expected": "Media/2026/Scene 3",
+    "limit": 280
+  },
+  {
+    "name": "scale",
+    "category": "literal",
+    "test": "exact",
+    "prompt": "Return just the unit from the measurement 0.20 kWh/kg. Retain case.",
+    "expected": "kWh/kg",
+    "limit": 280
+  },
+  {
+    "name": "object",
+    "category": "json",
+    "test": "json",
+    "prompt": "Return a JSON object only. Give it the keys open (false) and queue (empty array).",
+    "expected": {
+      "open": false,
+      "queue": []
+    },
+    "limit": 280
+  },
+  {
+    "name": "odds",
+    "category": "json",
+    "test": "json",
+    "prompt": "Return only the odd integers in [8, -3, 7, 0, 4, 3] in order as a JSON array.",
+    "expected": [
+      -3,
+      7,
+      3
+    ],
+    "limit": 280
+  },
+  {
+    "name": "colors",
+    "category": "json",
+    "test": "json",
+    "prompt": "Return only a JSON object with counts of red and green in red, green, red, red, green.",
+    "expected": {
+      "red": 3,
+      "green": 2
+    },
+    "limit": 280
+  },
+  {
+    "name": "bools",
+    "category": "json",
+    "test": "json",
+    "prompt": "Write only a JSON array saying whether each of [4, 0, -1, 11] is positive, using booleans.",
+    "expected": [
+      true,
+      false,
+      false,
+      true
+    ],
+    "limit": 280
+  },
+  {
+    "name": "empty",
+    "category": "json",
+    "test": "json",
+    "prompt": "Output only a JSON object with name set to null and id set to the string 003.",
+    "expected": {
+      "name": null,
+      "id": "003"
+    },
+    "limit": 280
+  },
+  {
+    "name": "words",
+    "category": "json",
+    "test": "json",
+    "prompt": "Return a JSON array only. Split this list at vertical bars, keeping strings as strings. west|a,b|04",
+    "expected": [
+      "west",
+      "a,b",
+      "04"
+    ],
+    "limit": 280
+  },
+  {
+    "name": "lookup",
+    "category": "json",
+    "test": "json",
+    "prompt": "Produce just a JSON object mapping Ava to 41, Teo to 20 and Rae to 42.",
+    "expected": {
+      "Ava": 41,
+      "Teo": 20,
+      "Rae": 42
+    },
+    "limit": 280
+  },
+  {
+    "name": "order",
+    "category": "json",
+    "test": "json",
+    "prompt": "Return only a JSON array of the numbers 91, 6, 25 in descending numerical order.",
+    "expected": [
+      91,
+      25,
+      6
+    ],
+    "limit": 280
+  },
+  {
+    "name": "module",
+    "category": "python",
+    "test": "python",
+    "prompt": "Give just the Python line importing math as m.",
+    "expected": "import math as m",
+    "limit": 280
+  },
+  {
+    "name": "dict",
+    "category": "python",
+    "test": "python",
+    "prompt": "Write only the Python line assigning the value at the key \"qty\" in row to n using brackets.",
+    "expected": "n = row[\"qty\"]",
+    "limit": 280
+  },
+  {
+    "name": "sum",
+    "category": "python",
+    "test": "python",
+    "prompt": "Return only the Python expression calling sum on data.",
+    "expected": "sum(data)",
+    "limit": 280
+  },
+  {
+    "name": "eq",
+    "category": "python",
+    "test": "python",
+    "prompt": "Write just the Python statement assigning to ready the result of checking whether total equals 4.",
+    "expected": "ready = total == 4",
+    "limit": 280
+  },
+  {
+    "name": "double",
+    "category": "python",
+    "test": "python",
+    "prompt": "Write a Python function twice(x) with a single return statement returning x multiplied by 2. Give code only.",
+    "expected": "def twice(x):\n    return x * 2",
+    "limit": 280
+  },
+  {
+    "name": "slice",
+    "category": "python",
+    "test": "python",
+    "prompt": "Write only the Python expression for all items of names except the first, using a slice.",
+    "expected": "names[1:]",
+    "limit": 280
+  },
+  {
+    "name": "fmt",
+    "category": "python",
+    "test": "python",
+    "prompt": "Give the Python line calling print on message with the keyword argument flush set to True. Only code.",
+    "expected": "print(message, flush=True)",
+    "limit": 280
+  },
+  {
+    "name": "fixed",
+    "category": "python",
+    "test": "python",
+    "prompt": "Correct only the missing colon in this Python source. Return the fixed source alone.\ndef first(seq)\n    return seq[0]",
+    "expected": "def first(seq):\n    return seq[0]",
+    "limit": 280
+  }
+]

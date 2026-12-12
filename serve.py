@@ -17,6 +17,7 @@ HEADS = {
     "chain3-short": ("strata-v5", 3),
     "chain3-lazy": ("strata-v5", 3),
     "chain3-observed": ("strata-v5", 3),
+    "chain3-lookup4": ("strata-v5", 3),
 }
 PROFILES = (
     "lookup16",
@@ -90,7 +91,9 @@ def profile(name, strata, models, run, port):
         config["env"] = {"STRATA_PLE_PROBE": "0", "STRATA_ARENA_THREADS": "16"}
         if name == "chain3-lazy":
             config["env"]["STRATA_GEMM_WARM"] = "0"
-        if name == "chain3-observed":
+        if name == "chain3-lookup4":
+            args.extend(["--lookup-chain", "4"])
+        if name in ("chain3-observed", "chain3-lookup4"):
             config["env"]["STRATA_GEMM_WARM_STEP"] = "0"
     elif name == "probeoff":
         config["env"] = {"STRATA_PLE_PROBE": "0"}

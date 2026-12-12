@@ -40,6 +40,7 @@ class Profiles(unittest.TestCase):
             depth = {
                 "chain3-lazy": 3,
                 "chain3-observed": 3,
+                "chain3-lookup4": 3,
                 "df6": 6,
                 "chain3": 3,
                 "chain4": 4,
@@ -64,8 +65,11 @@ class Profiles(unittest.TestCase):
                 else Path("weights/qwen4-chaintuned") / directory
             )
             self.assertEqual(path, expected)
+            if name == "chain3-lookup4":
+                self.assertEqual(args[-2:], ["--lookup-chain", "4"])
+                args = args[:-2]
             self.assertEqual(args[-4:], ["--spec-min-p", "0.35", "--mtp-q4", "all"])
-            if name == "chain3-observed":
+            if name in ("chain3-observed", "chain3-lookup4"):
                 self.assertEqual(cfg["env"].pop("STRATA_GEMM_WARM_STEP"), "0")
             if name == "chain3-lazy":
                 self.assertEqual(cfg["env"].pop("STRATA_GEMM_WARM"), "0")

@@ -1,0 +1,265 @@
+[
+  {
+    "name": "warehouse",
+    "category": "numeric",
+    "prompt": "A store receives 11 cases of 18 jars and sells 65 jars. How many remain? Output the integer alone.",
+    "expected": "133",
+    "limit": 280,
+    "test": "exact"
+  },
+  {
+    "name": "aisles",
+    "category": "numeric",
+    "prompt": "Each aisle has room for 14 pallets. How many aisles hold 99 pallets at minimum? Reply with a single number.",
+    "expected": "8",
+    "limit": 280,
+    "test": "exact"
+  },
+  {
+    "name": "debt",
+    "category": "numeric",
+    "prompt": "Start at -15, then add 8 and subtract 17. Print just the result.",
+    "expected": "-24",
+    "limit": 280,
+    "test": "exact"
+  },
+  {
+    "name": "discount",
+    "category": "numeric",
+    "prompt": "A 20 percent discount on a 75 dollar purchase leaves how many dollars to pay? Only the number.",
+    "expected": "60",
+    "limit": 280,
+    "test": "exact"
+  },
+  {
+    "name": "time",
+    "category": "numeric",
+    "prompt": "A call starts at 10:42 and ends at 11:19. Reply with only its integer duration in minutes.",
+    "expected": "37",
+    "limit": 280,
+    "test": "exact"
+  },
+  {
+    "name": "median",
+    "category": "numeric",
+    "prompt": "Write only the median of the seven numbers 4, 18, 14, 7, 0, 6, 5.",
+    "expected": "6",
+    "limit": 280,
+    "test": "exact"
+  },
+  {
+    "name": "label-zh",
+    "category": "language",
+    "prompt": "只返回已发货的订单号。未付款：L05。已发货：Q27。退款：B20。",
+    "expected": "Q27",
+    "limit": 280,
+    "test": "exact"
+  },
+  {
+    "name": "room-zh",
+    "category": "language",
+    "prompt": "请只给出二楼会议室的名称。一楼：竹，二楼：兰，三楼：梅。",
+    "expected": "兰",
+    "limit": 280,
+    "test": "exact"
+  },
+  {
+    "name": "ticket-ja",
+    "category": "language",
+    "prompt": "赤はA5、青はM01、白はT7。青のコードのみを返してください。",
+    "expected": "M01",
+    "limit": 280,
+    "test": "exact"
+  },
+  {
+    "name": "team-de",
+    "category": "language",
+    "prompt": "Antworte nur mit der Kennung des grünen Teams. Rot ist GE8, Grün ist GN2, Blau ist GN3.",
+    "expected": "GN2",
+    "limit": 280,
+    "test": "exact"
+  },
+  {
+    "name": "ticket-es",
+    "category": "language",
+    "prompt": "Devuelve solo el identificador del expediente cerrado. AC-28 sigue abierto, CF-73 está cerrado.",
+    "expected": "CF-73",
+    "limit": 280,
+    "test": "exact"
+  },
+  {
+    "name": "gate-fr",
+    "category": "language",
+    "prompt": "Réponds uniquement par le code de la porte du train pour Lyon. Lille A2, Lyon J7, Nice C6.",
+    "expected": "J7",
+    "limit": 280,
+    "test": "exact"
+  },
+  {
+    "name": "tracking",
+    "category": "literal",
+    "prompt": "Return only the value after parcel= in this text, preserving leading digits. status=posted parcel=003198664 zone=04",
+    "expected": "003198664",
+    "limit": 280,
+    "test": "exact"
+  },
+  {
+    "name": "hyphen",
+    "category": "literal",
+    "prompt": "From this note, output only the new asset ID with original capitalization. Previous: bxQ-02. New: Bxq-20.",
+    "expected": "Bxq-20",
+    "limit": 280,
+    "test": "exact"
+  },
+  {
+    "name": "path",
+    "category": "literal",
+    "prompt": "Echo only the relative path between the angle brackets. <assets/2026/Line A/data.csv>",
+    "expected": "assets/2026/Line A/data.csv",
+    "limit": 280,
+    "test": "exact"
+  },
+  {
+    "name": "handle",
+    "category": "literal",
+    "prompt": "Return just the portion of the address before the at symbol. log.reader+events@example.org",
+    "expected": "log.reader+events",
+    "limit": 280,
+    "test": "exact"
+  },
+  {
+    "name": "case",
+    "category": "literal",
+    "prompt": "Return the hex color given for the border, preserving punctuation and case. Text #222222, border #Aa91F0, background #ffffff.",
+    "expected": "#Aa91F0",
+    "limit": 280,
+    "test": "exact"
+  },
+  {
+    "name": "units",
+    "category": "literal",
+    "prompt": "Output only the unit following the value in the measurement \"6.02 mmol/L\".",
+    "expected": "mmol/L",
+    "limit": 280,
+    "test": "exact"
+  },
+  {
+    "name": "flags",
+    "category": "json",
+    "prompt": "Return a JSON array only. Convert 1,0,1,1 to JSON booleans in order, with 1 meaning true.",
+    "expected": [
+      true,
+      false,
+      true,
+      true
+    ],
+    "limit": 280,
+    "test": "json"
+  },
+  {
+    "name": "join",
+    "category": "json",
+    "prompt": "Answer with just a JSON object keyed by name, values integer age. Inez is 27. Leon is 32.",
+    "expected": {
+      "Inez": 27,
+      "Leon": 32
+    },
+    "limit": 280,
+    "test": "json"
+  },
+  {
+    "name": "nullable",
+    "category": "json",
+    "prompt": "Create a JSON object with a null field called title and an empty array called tags. Output only JSON.",
+    "expected": {
+      "title": null,
+      "tags": []
+    },
+    "limit": 280,
+    "test": "json"
+  },
+  {
+    "name": "evens",
+    "category": "json",
+    "prompt": "Only return JSON. Take the distinct even integers in [4,2,-6,5,2,9,4] and sort them descending.",
+    "expected": [
+      4,
+      2,
+      -6
+    ],
+    "limit": 280,
+    "test": "json"
+  },
+  {
+    "name": "escape",
+    "category": "json",
+    "prompt": "Return only a JSON array of the three literal strings between angle brackets, in order. <a,b> <42> <x\"y>",
+    "expected": [
+      "a,b",
+      "42",
+      "x\"y"
+    ],
+    "limit": 280,
+    "test": "json"
+  },
+  {
+    "name": "group",
+    "category": "json",
+    "prompt": "Return only a JSON object counting the occurrences of each letter in banana.",
+    "expected": {
+      "b": 1,
+      "a": 3,
+      "n": 2
+    },
+    "limit": 280,
+    "test": "json"
+  },
+  {
+    "name": "line",
+    "category": "python",
+    "prompt": "In this Python function change the constant 3 to 5. Return the function only.\ndef shift(n):\n    return n + 3",
+    "expected": "def shift(n):\n    return n + 5",
+    "limit": 280,
+    "test": "python"
+  },
+  {
+    "name": "call",
+    "category": "python",
+    "prompt": "Change the Python expression max(items) to use min instead. Return only the updated expression.",
+    "expected": "min(items)",
+    "limit": 280,
+    "test": "python"
+  },
+  {
+    "name": "typo",
+    "category": "python",
+    "prompt": "Fix only the misspelled key in this Python line, using the correct spelling of address. Return only the fixed line.\naddr = record[\"adress\"]",
+    "expected": "addr = record[\"address\"]",
+    "limit": 280,
+    "test": "python"
+  },
+  {
+    "name": "compare",
+    "category": "python",
+    "prompt": "Make only the comparison in the following Python line inclusive. Return just the complete updated line.\nlarge = total > 10",
+    "expected": "large = total >= 10",
+    "limit": 280,
+    "test": "python"
+  },
+  {
+    "name": "default",
+    "category": "python",
+    "prompt": "Add a default of 1 to the step parameter. Return just the Python function, leaving the body unchanged.\ndef add(n, step):\n    return n + step",
+    "expected": "def add(n, step=1):\n    return n + step",
+    "limit": 280,
+    "test": "python"
+  },
+  {
+    "name": "import",
+    "category": "python",
+    "prompt": "Return only one Python line importing the module decimal under alias dec.",
+    "expected": "import decimal as dec",
+    "limit": 280,
+    "test": "python"
+  }
+]

@@ -2,7 +2,9 @@
 
 I ran **Qwen4-35B-A3B** on an 8 GB laptop GPU with 64 GB of system RAM. I kept a 131,072-token context and measured what changed when I deferred image loading and let Strata reuse longer stretches of text from the prompt.
 
-**129.82 tok/s across five tasks, with all three starts below 10 seconds.** The [second round](RETUNE.md) compares a self-distilled draft head and three kernel warmup strategies. On the same laptop, `chain3-observed` improved pooled decode speed by 7.8% over the 120.48 tok/s control. The first complete replies took 6.83 to 8.84 seconds after unloading. Minimum observed free VRAM fell to 760 MiB.
+**128.00 tok/s across five tasks, with four cold replies below 10 seconds.** With the extra retest included, `chain3-observed` improved pooled decode speed by 6.2% over the 120.48 tok/s control. A short first reply took 6.825 to 9.528 seconds on a running server with unloaded weights and ordinary filesystem caches. Minimum observed free VRAM in the second round fell to 760 MiB.
+
+**Asking several questions about one document?** The [local client](ask_document.py) marks the end of the shared text for Strata. For 4,127-token prompts, the average follow-up fell from 2.69 to 0.29 seconds. [The retest](FOLLOWUP.md) includes the longer prompts, one cache miss, all the formatting checks and the slower configurations.
 
 [Second-round results](RETUNE.md) · [Run the new profiles](SETUP.md#test-a-chain-tuned-draft-head) · [Per-run CSV](results/retune/runs.csv) · [Pooled CSV](results/retune/pooled.csv)
 
@@ -33,6 +35,9 @@ git clone https://github.com/ParkerrDev/qwen4-35b-rtx4060-laptop.git
 cd qwen4-35b-rtx4060-laptop
 python3 report.py
 python3 retune.py
+python3 followup.py
+python3 prefix_bench.py
+python3 format_bench.py
 python3 -m unittest discover -s tests
 ```
 
