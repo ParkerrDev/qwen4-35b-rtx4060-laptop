@@ -2,9 +2,11 @@
 
 I ran **Qwen4-35B-A3B** on an 8 GB laptop GPU with 64 GB of system RAM. I kept a 131,072-token context and measured what changed when I deferred image loading and let Strata reuse longer stretches of text from the prompt.
 
-**A first reply took 6.825 to 13.372 seconds across 17 starts.** The unchanged `chain3-observed` profile met the 10-second target 11 times. With the expert file fully evicted, the two controls took 10.328 and 10.326 seconds. An [optional launcher setting](LOADING.md) cut a repeat load from 12.573 to 6.209 seconds by keeping 16.88 GiB in host memory while the engine was unloaded. It stays off by default.
+**Two of four storage-cold tests finished below ten seconds** when I [deferred speculative verification setup](WINDOWS.md). The first replies took 9.742 to 12.634 seconds with the expert file fully evicted. The four matched controls took 10.408 to 13.490 seconds. Both versions passed the same 17 of 20 answer checks. The new option stays off because it missed the speed target twice and showed no consistent throughput gain.
 
-**The fastest 15-request mixed run reached 132.86 tok/s.** [All nine control runs](results/loader/all-controls.csv) pooled to 114.05 tok/s over 135 mixed requests and 107.33 tok/s over 72 sampled requests. This includes a 64.25 tok/s run during heavy CPU activity. The [earlier seven runs](DRAFTS.md) reached 127.06 mixed and 108.14 sampled against the earlier baseline of 120.48 and 109.30. System load varied, so the difference between rounds cannot be attributed to a profile change.
+Across [all 21 unmodified starts](results/windows/all-controls.csv) with varied cache conditions, `chain3-observed` met the target 11 times. The range was 6.825 to 13.490 seconds. A separate [optional launcher setting](LOADING.md) cut a repeat load from 12.573 to 6.209 seconds by keeping 16.88 GiB in host memory while the engine was unloaded.
+
+**The fastest 15-request mixed run reached 132.86 tok/s.** All eleven control runs pooled to 116.10 tok/s over 165 mixed requests and 108.13 tok/s over 88 sampled requests. This includes a 64.25 tok/s run during heavy CPU activity. The [earlier seven runs](DRAFTS.md) reached 127.06 mixed and 108.14 sampled against the earlier baseline of 120.48 and 109.30. System load varied, so the difference between rounds cannot be attributed to a profile change.
 
 **Does improving the draft model make the engine faster?** Two trained Q4 projections cut held-out projection error by about 22%. Both missed the startup target. I kept the original head. [The projection study](DRAFTS.md) includes response checks, GPU settings, memory readings and [all 12 runs](results/policy/runs.csv).
 
@@ -50,6 +52,9 @@ python3 loading.py
 python3 loading.py --controls
 python3 threshold.py
 python3 threshold.py --paired
+python3 window_bench.py
+python3 window_bench.py --pooled
+python3 window_bench.py --controls
 python3 -m unittest discover -s tests
 ```
 

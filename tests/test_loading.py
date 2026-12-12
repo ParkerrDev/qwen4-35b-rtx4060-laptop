@@ -12,6 +12,7 @@ import loading
 import report
 import serve
 import threshold
+import window_bench
 
 
 class StartupTrials(unittest.TestCase):
@@ -101,7 +102,7 @@ class StartupTrials(unittest.TestCase):
             "retained",
             "arena_bytes",
         }
-        for path in loading.ROOT.glob("*.jsonl"):
+        for path in (*loading.ROOT.glob("*.jsonl"), *window_bench.ROOT.glob("*.jsonl")):
             for row in report.read(path):
                 if path.stem == "index":
                     self.assertNotIn("/home/", json.dumps(row))

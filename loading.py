@@ -71,7 +71,7 @@ def summarize():
         }
 
 
-def controls():
+def control_data():
     historic, starts = policy.control_runs()
     for item, rows in archive():
         if item["profile"] == "control":
@@ -85,7 +85,25 @@ def controls():
         for r in report.read(policy.ROOT / "coldpilot.jsonl")
         if not r["early"]
     )
+    return historic, starts
+
+
+def controls(extra=()):
+    historic, starts = control_data()
+    new_minima = []
+    for item, rows in extra:
+        if item["profile"] == "control":
+            starts.append(rows[0]["wall"])
+            if item["mode"] != "cold":
+                historic.extend(rows)
+                new_minima.append(item["min_free_mib"])
     for r in report.breakdown("all control loads", historic):
+        # These minima cover a complete monitored run, including setup.
+        if new_minima:
+            minimum = r.get("min_free_mib")
+            r["min_free_mib"] = min(
+                new_minima + ([minimum] if minimum is not None else [])
+            )
         yield {
             **r,
             "starts": len(starts),

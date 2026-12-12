@@ -155,6 +155,7 @@ GROUPED = {
     "STRATA_GDN_QZ_GROUP": "1",
 }
 POLICIES = {
+    "on-demand": {"STRATA_WINDOW_WARM": "0"},
     "cost3": {"STRATA_SPEC_COST": "1"},
     "cost4": {"STRATA_SPEC_COST": "1"},
     "branch": GROUPED,

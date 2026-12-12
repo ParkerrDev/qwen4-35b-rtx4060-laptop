@@ -1,0 +1,8 @@
+{"name": "winA", "profile": "ondemand", "mode": "cold", "resident": 0, "warmup_ms": 0, "cold_cpu_wait": 0.553, "min_free_mib": 794, "read_gib_s": 3.08}
+{"name": "winB", "profile": "control", "mode": "speed", "resident": 0, "warmup_ms": 447, "cold_cpu_wait": 0.567, "min_free_mib": 758, "read_gib_s": 3.08, "warm_cpu_wait": 0.349, "sampled_cpu_wait": 0.629}
+{"name": "winC", "profile": "control", "mode": "cold", "resident": 0, "warmup_ms": 471, "cold_cpu_wait": 3.025, "min_free_mib": 768, "read_gib_s": 2.79}
+{"name": "winD", "profile": "ondemand", "mode": "speed", "resident": 0, "warmup_ms": 0, "cold_cpu_wait": 1.968, "min_free_mib": 760, "read_gib_s": 3.02, "warm_cpu_wait": 0.346, "sampled_cpu_wait": 16.917}
+{"name": "winE", "profile": "control", "mode": "cold", "resident": 0, "warmup_ms": 609, "cold_cpu_wait": 9.129, "min_free_mib": 766, "read_gib_s": 2.54}
+{"name": "winF", "profile": "ondemand", "mode": "full", "resident": 0, "warmup_ms": 0, "cold_cpu_wait": 0.866, "min_free_mib": 758, "read_gib_s": 2.36, "warm_cpu_wait": 0.482, "sampled_cpu_wait": 2.804}
+{"name": "winG", "profile": "ondemand", "mode": "cold", "resident": 0, "warmup_ms": 0, "cold_cpu_wait": 1.093, "min_free_mib": 792, "read_gib_s": 2.49}
+{"name": "winH", "profile": "control", "mode": "full", "resident": 0, "warmup_ms": 478, "cold_cpu_wait": 1.472, "min_free_mib": 760, "read_gib_s": 2.88, "warm_cpu_wait": 0.728, "sampled_cpu_wait": 0.491}

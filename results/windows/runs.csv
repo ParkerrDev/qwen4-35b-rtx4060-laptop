@@ -1,0 +1,9 @@
+run,profile,warmup_ms,reply_s,prompt_ms,decode_ms,next_s,first_edit_s,first_three_s,mixed,sampled,checks,min_free_mib,cold_cpu_wait,read_gib_s,warm_cpu_wait,sampled_cpu_wait,missed
+winA,ondemand,0,9.742,247.4,290.8,,,,,,,794,0.553,3.08,,,
+winB,control,447,10.408,212.3,289.1,0.619,2.019,13.046,129.99,113.23,,758,0.567,3.08,0.349,0.629,
+winC,control,471,11.055,218.4,339.0,,,,,,,768,3.025,2.79,,,
+winD,ondemand,0,9.969,248.3,296.4,0.659,2.142,12.77,125.81,52.56,,760,1.968,3.02,0.346,16.917,
+winE,control,609,13.49,271.0,410.2,,,,,,,766,9.129,2.54,,,
+winF,ondemand,0,12.634,268.1,316.2,0.685,2.015,15.334,126.01,105.56,17/20,758,0.866,2.36,0.482,2.804,"arithmetic,filter,chinese"
+winG,ondemand,0,11.421,449.6,382.0,,,,,,,792,1.093,2.49,,,
+winH,control,478,10.956,223.1,353.1,0.648,2.195,13.799,122.89,110.62,17/20,760,1.472,2.88,0.728,0.491,"arithmetic,filter,chinese"
