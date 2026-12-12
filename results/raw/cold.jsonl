@@ -1,0 +1,6 @@
+{"profile": "adaptive", "cold_wall": 10.967, "gen_s": 0.315, "prefill_s": 0.224, "ok": true, "ctx": 131072, "vision": true, "output": 33}
+{"profile": "original", "cold_wall": 16.584, "gen_s": 0.296, "prefill_s": 0.342, "ok": true, "ctx": 131072, "vision": true, "output": 32}
+{"profile": "lookup16", "cold_wall": 12.3, "gen_s": 0.261, "prefill_s": 0.215, "ok": true, "ctx": 131072, "vision": true, "output": 23}
+{"profile": "original", "cold_wall": 19.145, "gen_s": 0.299, "prefill_s": 0.343, "ok": true, "ctx": 131072, "vision": true, "output": 32}
+{"profile": "match6", "cold_wall": 11.673, "gen_s": 0.267, "prefill_s": 0.216, "ok": true, "ctx": 131072, "vision": true, "output": 23}
+{"profile": "lookup16", "cold_wall": 13.53, "gen_s": 0.246, "prefill_s": 0.215, "ok": true, "ctx": 131072, "vision": true, "output": 23}

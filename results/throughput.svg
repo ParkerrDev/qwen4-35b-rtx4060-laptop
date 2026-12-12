@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 426" role="img" aria-labelledby="title desc">
+<title id="title">Warm decode speed on an RTX 4060 Laptop</title>
+<desc id="desc">Original and tuned profiles, in tokens per second. Edits sped up the most. JSON and short answers slowed down.</desc>
+<rect width="880" height="426" rx="14" fill="#11171c"/>
+<g font-family="DejaVu Sans, sans-serif" font-size="17" fill="#f1f5f9" style="font-variant-numeric:tabular-nums">
+<text x="26" y="38" font-weight="bold">Decode speed</text>
+<text x="222" y="38" fill="#b6c4d1">tokens per second</text>
+<g text-anchor="end"><text x="648" y="38" fill="#a9bacb">Original</text>
+<text x="742" y="38" fill="#61dfbd">Tuned</text><text x="850" y="38">Change</text></g>
+<path d="M26 59H854 M26 351H854" stroke="#34434e"/>
+<text x="26" y="97">Repetitive edits</text>
+<rect x="222" y="80" width="271.65" height="9" rx="3" fill="#a9bacb"/>
+<text text-anchor="end" x="648" y="97" fill="#a9bacb">145.3</text>
+<rect x="222" y="94" width="324.86" height="9" rx="3" fill="#61dfbd"/>
+<text text-anchor="end" x="742" y="97" fill="#61dfbd">173.7</text>
+<text text-anchor="end" x="850" y="97">+19.6%</text>
+<text x="26" y="154">New code</text>
+<rect x="222" y="137" width="200.86" height="9" rx="3" fill="#a9bacb"/>
+<text text-anchor="end" x="648" y="154" fill="#a9bacb">107.4</text>
+<rect x="222" y="151" width="192.03" height="9" rx="3" fill="#61dfbd"/>
+<text text-anchor="end" x="742" y="154" fill="#61dfbd">102.7</text>
+<text text-anchor="end" x="850" y="154">-4.4%</text>
+<text x="26" y="211">Prose</text>
+<rect x="222" y="194" width="193.51" height="9" rx="3" fill="#a9bacb"/>
+<text text-anchor="end" x="648" y="211" fill="#a9bacb">103.5</text>
+<rect x="222" y="208" width="194.35" height="9" rx="3" fill="#61dfbd"/>
+<text text-anchor="end" x="742" y="211" fill="#61dfbd">103.9</text>
+<text text-anchor="end" x="850" y="211">+0.4%</text>
+<text x="26" y="268">JSON inventory</text>
+<rect x="222" y="251" width="234.12" height="9" rx="3" fill="#a9bacb"/>
+<text text-anchor="end" x="648" y="268" fill="#a9bacb">125.2</text>
+<rect x="222" y="265" width="215.33" height="9" rx="3" fill="#61dfbd"/>
+<text text-anchor="end" x="742" y="268" fill="#61dfbd">115.2</text>
+<text text-anchor="end" x="850" y="268">-8.0%</text>
+<text x="26" y="325">Short answers</text>
+<rect x="222" y="308" width="171.40" height="9" rx="3" fill="#a9bacb"/>
+<text text-anchor="end" x="648" y="325" fill="#a9bacb">91.7</text>
+<rect x="222" y="322" width="155.90" height="9" rx="3" fill="#61dfbd"/>
+<text text-anchor="end" x="742" y="325" fill="#61dfbd">83.4</text>
+<text text-anchor="end" x="850" y="325">-9.0%</text>
+<text x="26" y="392">All five</text>
+<rect x="222" y="375" width="222.36" height="9" rx="3" fill="#a9bacb"/>
+<text text-anchor="end" x="648" y="392" fill="#a9bacb">118.9</text>
+<rect x="222" y="389" width="224.40" height="9" rx="3" fill="#61dfbd"/>
+<text text-anchor="end" x="742" y="392" fill="#61dfbd">120.0</text>
+<text text-anchor="end" x="850" y="392">+0.9%</text>
+</g></svg>

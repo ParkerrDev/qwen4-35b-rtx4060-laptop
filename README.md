@@ -1,0 +1,42 @@
+# Qwen4 35B on an RTX 4060 Laptop
+
+I ran **Qwen4-35B-A3B** on an 8 GB laptop GPU with 64 GB of system RAM. I kept a 131,072-token context and measured what changed when I deferred image loading and let Strata reuse longer stretches of text from the prompt.
+
+**Cold text requests finished about five seconds sooner.** Repetitive edits decoded 19.6% faster. The mixed workload barely moved, and short answers and JSON slowed down.
+
+![Warm decode speed by workload. Repetitive edits went from 145.3 to 173.7 tokens per second, and all five workloads together went from 118.9 to 120.0.](results/throughput.svg)
+
+[Full results](FINDINGS.md) · [Setup and reproduction](SETUP.md) · [Tuned profile](config/tuned.json) · [CSV](results/summary.csv) · [Raw trials](results/raw)
+
+## What I would use
+
+| Workload | Profile | Why |
+|:--|:--|:--|
+| Rewriting existing files | `lookup16` | Six bounded edits averaged 2.10 seconds each, down from 2.38. Three whole-function edits saved 0.45 seconds in total. |
+| Short replies and inventory JSON | `original` | Short replies averaged 0.68 seconds instead of 0.72. JSON decoding was faster too. |
+| Mostly text, occasional pictures | `lookup16` | Mean time to a complete answer after unloading fell from 17.86 to 12.92 seconds across two trials per profile. The first image now pays the initialization cost. |
+
+The profiles differ in two places. The original preloads vision and uses the fork's default prompt lookup. The tuned profile sets `vision.preload` to `false` and adds `--lookup-max-t 16`. Native multi-token prediction (MTP) stays at depth two. Both use the same quantized model, control vector and Q4_K_M lookup table.
+
+## Read the numbers
+
+Run this with Python 3.12 or newer. It checks the committed CSV and chart against the per-request measurements. No GPU, model download or Python packages are needed.
+
+```sh
+git clone https://github.com/ParkerrDev/qwen4-35b-rtx4060-laptop.git
+cd qwen4-35b-rtx4060-laptop
+python3 report.py
+python3 -m unittest discover -s tests
+```
+
+To run inference, [build the pinned engine and download the verified files](SETUP.md). The launcher binds to `127.0.0.1:8082` and leaves existing configuration files alone. The benchmark client sends synthetic requests and records timing counters and output hashes. It never runs generated code or calls the declared weather tool.
+
+## Test machine
+
+ASUS ROG Strix G16 G614JVR, Core i9-14900HX, 64 GB RAM, GeForce RTX 4060 Laptop GPU with 8,188 MiB of VRAM. The GPU power limit was **55 W**. Strata splits work between the CPU and GPU, so system RAM and the host processor matter. The longest successful retrieval covered 125,347 prompt tokens, including 16,384 cached tokens.
+
+## Sources and license
+
+This project uses [sergqwer's Strata fork](https://github.com/sergqwer/strata-nvfp4/tree/29156b37dd880b409fe84daee252cc15ce547ccb), [Geode q4i](https://huggingface.co/Maximilian228/Geode-Qwen4-35B-A3B-q4i-Strata/tree/08036c995e44bdced40757994cc8ddf634ad033b) and a [ggml-org GGUF shard](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/blob/a13293c9b6e09d4a3d767b3f5cad8e0b8491eb11/Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf). The [4060 Strata experiment log](https://github.com/RibatTRW/qwen4-35b-rtx4060-strata/blob/HEAD/benchmarks/EXPERIMENT_LOG.md) was a useful reference for prompt lookup. All measurements reported here came from this laptop.
+
+[MIT](LICENSE) covers the original code, configuration, documentation and measurements here. Download the engine and weights separately under their own terms.

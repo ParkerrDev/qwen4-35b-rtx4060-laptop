@@ -1,0 +1,9 @@
+{"profile": "lookup16", "case": "stats", "passed": true, "wall": 2.318, "output": 244, "dms": 1671.3, "tps": 146.0}
+{"profile": "lookup16", "case": "check", "passed": true, "wall": 3.162, "output": 443, "dms": 2199.9, "tps": 201.4}
+{"profile": "lookup16", "case": "quality", "passed": true, "wall": 4.34, "output": 614, "dms": 3460.5, "tps": 177.4}
+{"profile": "original", "case": "stats", "passed": true, "wall": 2.005, "output": 221, "dms": 1477.9, "tps": 149.5}
+{"profile": "original", "case": "check", "passed": true, "wall": 3.44, "output": 443, "dms": 2684.4, "tps": 165.0}
+{"profile": "original", "case": "quality", "passed": true, "wall": 4.826, "output": 593, "dms": 3901.7, "tps": 152.0}
+{"profile": "match6", "case": "stats", "passed": true, "wall": 2.256, "output": 221, "dms": 1570.2, "tps": 140.7}
+{"profile": "match6", "case": "check", "passed": true, "wall": 3.135, "output": 443, "dms": 2151.2, "tps": 205.9}
+{"profile": "match6", "case": "quality", "passed": true, "wall": 4.676, "output": 623, "dms": 3663.9, "tps": 170.0}

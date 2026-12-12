@@ -1,0 +1,2 @@
+{"case": "tool", "i": 0, "wall": 0.775, "prompt": 186, "cached": 0, "pms": 507.0, "out": 30, "dms": 262.2, "tps": 114.4, "draft": 18, "accepted": 15, "hash": "e3b0c44298fc1c", "finish": "tool_calls", "watts": 55.8, "cap": 1.0, "clock": 1890, "temp": 64.6, "free": 776, "tool_ok": true}
+{"case": "image", "i": 0, "wall": 8.709, "prompt": 3175, "cached": 0, "pms": 2210.9, "out": 69, "dms": 544.0, "tps": 95.6, "draft": 29, "accepted": 21, "hash": "ec7d56a0160700", "finish": "stop", "watts": 54.3, "cap": 1.0, "clock": 1665, "temp": 65.38, "free": 718, "ok": true}

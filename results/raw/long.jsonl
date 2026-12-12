@@ -1,0 +1,3 @@
+{"case": "recall", "i": 950, "wall": 8.974, "prompt": 14197, "cached": 0, "pms": 8704.1, "out": 26, "dms": 258.2, "tps": 100.7, "draft": 17, "accepted": 12, "hash": "a9ebf078e1c609", "finish": "stop", "ok": true}
+{"case": "recall", "i": 2100, "wall": 20.271, "prompt": 32547, "cached": 0, "pms": 20005.3, "out": 29, "dms": 250.0, "tps": 116.0, "draft": 17, "accepted": 15, "hash": "a9ebf078e1c609", "finish": "stop", "ok": true}
+{"case": "recall", "i": 7900, "wall": 75.455, "prompt": 108963, "cached": 16384, "pms": 75115.6, "out": 21, "dms": 264.1, "tps": 79.5, "draft": 12, "accepted": 12, "hash": "a9ebf078e1c609", "finish": "stop", "watts": 54.3, "cap": 1.0, "clock": 1830.0, "temp": 67.3, "free": 726, "ok": true}

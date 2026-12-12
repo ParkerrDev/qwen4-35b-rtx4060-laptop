@@ -1,0 +1,1 @@
+{"case": "tool", "i": 0, "wall": 1.01, "prompt": 4, "cached": 182, "pms": 526.9, "out": 30, "dms": 474.6, "tps": 63.2, "draft": 19, "accepted": 16, "hash": "e3b0c44298fc1c", "finish": "tool_calls", "tool_ok": true}
