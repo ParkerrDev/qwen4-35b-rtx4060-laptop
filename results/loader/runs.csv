@@ -1,0 +1,15 @@
+run,reader,reused_arena,expert_file_cached_bytes,reply_s,mixed,sampled,accept_pct,minimum_free_mib,cpu_wait_start_pct,cpu_wait_warm_pct,cpu_wait_sampled_pct
+layerA,reg,False,,11.57,122.95,104.06,71.54,760,,,
+standardA,control,False,,13.372,64.25,101.89,73.15,760,,,
+readB,buffered,False,0,10.492,,,,770,0.719,,
+directB,direct,False,0,11.603,,,,766,0.683,,
+originalB,control,False,0,10.328,,,,768,0.997,,
+front8,early8,False,0,12.72,,,,770,0.889,,
+front17,early17,False,0,15.521,,,,766,1.692,,
+originalC,control,False,0,10.326,,,,768,1.824,,
+coupledA,coupled,False,0,10.217,127.36,106.09,70.87,754,0.622,0.296,0.885
+controlD,control,False,6529937408,10.832,121.25,107.43,72.04,760,1.986,0.274,0.443
+fillA,shared,False,3145728,14.573,,,,766,0.664,,
+keep1,shared,True,10335391744,6.315,,,,766,0.335,,
+keep2,shared,True,9109127168,5.568,,,,768,0.3,,
+keep3,shared,True,9109127168,5.784,118.29,102.98,70.2,760,0.317,0.938,0.461

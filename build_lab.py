@@ -56,16 +56,8 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def build(folder, output, models):
-    dense = (models / "qwen4-chaintuned/strata-v5/dense.bin").resolve()
-    if digest(dense) != DENSE:
-        raise ValueError("Expected the measured ChainTuned v5 head")
-    folder = folder.resolve()
-    output = output.resolve()
-    output.mkdir(mode=0o700, exist_ok=False)
-    src = folder.parent / "src/core/mtp.cpp"
-    if hashlib.sha256(src.read_bytes()).hexdigest() != SOURCE:
-        raise ValueError("Unverified Strata revision")
+def relink(folder, output, src, modified, libraries=()):
+    """Rebuild and check one local object, then link its replacement outside the source tree."""
     lines = subprocess.check_output(
         ["ninja", "-t", "commands", "strata"], cwd=folder, text=True
     ).splitlines()
@@ -87,6 +79,30 @@ def build(folder, output, models):
 
     if compile_cpp(src, "unmodified.o").read_bytes() != old_obj.read_bytes():
         raise ValueError("Rebuilt object differs from original")
+    obj = compile_cpp(modified, "replacement.o")
+    link = shlex.split(lines[-1])
+    if link[:3] != [":", "&&", "/usr/bin/c++"] or link[-2:] != ["&&", ":"]:
+        raise ValueError("Unexpected link")
+    link = [s for s in link[2:-2] if not s.startswith("-Wl,--dependency-file=")]
+    if link[link.index("-o") + 1] != "strata":
+        raise ValueError("Unexpected binary")
+    link[link.index("-o") + 1] = str(output / "strata")
+    link.insert(link.index("libstrata_engine.a"), str(obj))
+    link.extend(libraries)
+    subprocess.run(link, cwd=folder, check=True)
+    return cc
+
+
+def build(folder, output, models):
+    dense = (models / "qwen4-chaintuned/strata-v5/dense.bin").resolve()
+    if digest(dense) != DENSE:
+        raise ValueError("Expected the measured ChainTuned v5 head")
+    folder = folder.resolve()
+    output = output.resolve()
+    output.mkdir(mode=0o700, exist_ok=False)
+    src = folder.parent / "src/core/mtp.cpp"
+    if hashlib.sha256(src.read_bytes()).hexdigest() != SOURCE:
+        raise ValueError("Unverified Strata revision")
     marker = "    if (cudaMalloc((void**) &dense4_,"
     text = src.read_text()
     if text.count(marker) != 1:
@@ -96,16 +112,7 @@ def build(folder, output, models):
         "#include <fstream>\n#include <algorithm>\n"
         + text.replace(marker, PATCH + marker)
     )
-    obj = compile_cpp(modified, "projection.o")
-    link = shlex.split(lines[-1])
-    if link[:3] != [":", "&&", "/usr/bin/c++"] or link[-2:] != ["&&", ":"]:
-        raise ValueError("Unexpected link")
-    link = [s for s in link[2:-2] if not s.startswith("-Wl,--dependency-file=")]
-    if link[link.index("-o") + 1] != "strata":
-        raise ValueError("Unexpected binary")
-    link[link.index("-o") + 1] = str(output / "strata")
-    link.insert(link.index("libstrata_engine.a"), str(obj))
-    subprocess.run(link, cwd=folder, check=True)
+    cc = relink(folder, output, src, modified)
     tool = output / "reference"
     subprocess.run(
         [

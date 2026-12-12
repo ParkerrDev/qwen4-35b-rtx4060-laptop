@@ -1,0 +1,14 @@
+{"name": "layerA", "profile": "reg", "mode": "speed", "before_unload": 7370870784, "min_free_mib": 760, "expert_gib_s": 2.68, "pinned_slices": 40}
+{"name": "standardA", "profile": "control", "mode": "speed", "before_unload": 9175367680, "min_free_mib": 760, "expert_gib_s": 2.85}
+{"name": "readB", "profile": "buffered", "mode": "cold", "resident": 0, "cold_cpu_wait": 0.719, "cold_io_wait": 22.169, "min_free_mib": 770, "expert_gib_s": 3.07, "blocks_checked": 1081}
+{"name": "directB", "profile": "direct", "mode": "cold", "resident": 0, "cold_cpu_wait": 0.683, "cold_io_wait": 23.382, "min_free_mib": 766, "expert_gib_s": 3.13, "blocks_checked": 1081}
+{"name": "originalB", "profile": "control", "mode": "cold", "resident": 0, "cold_cpu_wait": 0.997, "cold_io_wait": 17.509, "min_free_mib": 768, "expert_gib_s": 3.14}
+{"name": "front8", "profile": "early8", "mode": "cold", "resident": 0, "cold_cpu_wait": 0.889, "cold_io_wait": 13.597, "min_free_mib": 770, "expert_gib_s": 4.03}
+{"name": "front17", "profile": "early17", "mode": "cold", "resident": 0, "cold_cpu_wait": 1.692, "cold_io_wait": 8.317, "min_free_mib": 766, "expert_gib_s": 5.07}
+{"name": "originalC", "profile": "control", "mode": "cold", "resident": 0, "cold_cpu_wait": 1.824, "cold_io_wait": 9.825, "min_free_mib": 768, "expert_gib_s": 3.16}
+{"name": "coupledA", "profile": "coupled", "mode": "speed", "resident": 0, "cold_cpu_wait": 0.622, "cold_io_wait": 23.148, "warm_cpu_wait": 0.296, "warm_io_wait": 0.61, "sampled_cpu_wait": 0.885, "sampled_io_wait": 0.473, "min_free_mib": 754, "expert_gib_s": 3.01, "coupled": true}
+{"name": "controlD", "profile": "control", "mode": "speed", "resident": 6529937408, "cold_cpu_wait": 1.986, "cold_io_wait": 9.673, "warm_cpu_wait": 0.274, "warm_io_wait": 0.493, "sampled_cpu_wait": 0.443, "sampled_io_wait": 0.472, "min_free_mib": 760, "expert_gib_s": 2.82}
+{"name": "fillA", "profile": "shared", "mode": "cold", "resident": 3145728, "cold_cpu_wait": 0.664, "cold_io_wait": 10.032, "min_free_mib": 766, "expert_gib_s": 3.11}
+{"name": "keep1", "profile": "shared", "mode": "cold", "resident": 10335391744, "cold_cpu_wait": 0.335, "cold_io_wait": 0.799, "min_free_mib": 766, "expert_gib_s": 0.0, "reused_arena": true}
+{"name": "keep2", "profile": "shared", "mode": "cold", "resident": 9109127168, "cold_cpu_wait": 0.3, "cold_io_wait": 0.923, "min_free_mib": 768, "expert_gib_s": 0.0, "reused_arena": true}
+{"name": "keep3", "profile": "shared", "mode": "speed", "resident": 9109127168, "cold_cpu_wait": 0.317, "cold_io_wait": 0.922, "warm_cpu_wait": 0.938, "warm_io_wait": 1.039, "sampled_cpu_wait": 0.461, "sampled_io_wait": 0.764, "min_free_mib": 760, "expert_gib_s": 0.0, "reused_arena": true}

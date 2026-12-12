@@ -2,7 +2,9 @@
 
 I ran **Qwen4-35B-A3B** on an 8 GB laptop GPU with 64 GB of system RAM. I kept a 131,072-token context and measured what changed when I deferred image loading and let Strata reuse longer stretches of text from the prompt.
 
-**127.06 tok/s over 105 requests, with 11 of 13 measured cold replies under 10 seconds.** The `chain3-observed` profile improved pooled decode speed by 5.46% over the 120.48 tok/s baseline. The fastest 15-request run reached 132.86 tok/s. Sampled generation fell 1.06% to 108.14 tok/s. A short first reply took 6.825 to 10.941 seconds on a running server with unloaded weights and ordinary filesystem caches.
+**A first reply took 6.825 to 13.372 seconds across 17 starts.** The unchanged `chain3-observed` profile met the 10-second target 11 times. With the expert file fully evicted, the two controls took 10.328 and 10.326 seconds. An [optional launcher setting](LOADING.md) cut a repeat load from 12.573 to 6.209 seconds by keeping 16.88 GiB in host memory while the engine was unloaded. It stays off by default.
+
+**The fastest 15-request mixed run reached 132.86 tok/s.** [All nine control runs](results/loader/all-controls.csv) pooled to 114.05 tok/s over 135 mixed requests and 107.33 tok/s over 72 sampled requests. This includes a 64.25 tok/s run during heavy CPU activity. The [earlier seven runs](DRAFTS.md) reached 127.06 mixed and 108.14 sampled against the earlier baseline of 120.48 and 109.30. System load varied, so the difference between rounds cannot be attributed to a profile change.
 
 **Does improving the draft model make the engine faster?** Two trained Q4 projections cut held-out projection error by about 22%. Both missed the startup target. I kept the original head. [The projection study](DRAFTS.md) includes response checks, GPU settings, memory readings and [all 12 runs](results/policy/runs.csv).
 
@@ -44,6 +46,10 @@ python3 policy.py
 python3 policy.py --pooled
 python3 policy.py --starts
 python3 cold_bench.py
+python3 loading.py
+python3 loading.py --controls
+python3 threshold.py
+python3 threshold.py --paired
 python3 -m unittest discover -s tests
 ```
 

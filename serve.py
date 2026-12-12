@@ -3,12 +3,15 @@
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import tempfile
+from contextlib import ExitStack
 from pathlib import Path
 from string import Template
 
 import build_lab
+import build_reader
 
 CONFIG = Path(__file__).resolve().parent / "config"
 HEADS = {
@@ -194,6 +197,32 @@ def projection(config, directory, replacement):
     )
 
 
+def verified_reader(path):
+    exe = path / "strata"
+    checksum = path / "binary.sha256"
+    manifest = path / "blocks.sha256"
+    if (
+        not all(f.is_file() for f in (exe, checksum, manifest))
+        or build_lab.digest(manifest) != build_reader.MANIFEST_SHA256
+        or build_lab.digest(exe) != checksum.read_text().strip()
+    ):
+        raise ValueError("Reader binary or manifest missing or changed")
+    return exe
+
+
+def retain_experts(config, stack, root=Path("/dev/shm")):
+    """Keep one private, server-scoped arena across unloaded intervals."""
+    capacity = 18_121_334_784
+    if not root.is_dir() or shutil.disk_usage(root).free < capacity:
+        raise ValueError(
+            "Retaining the experts requires at least 16.88 GiB free in /dev/shm"
+        )
+    directory = stack.enter_context(
+        tempfile.TemporaryDirectory(prefix="qwen4-arena-", dir=root)
+    )
+    config["args"].extend(["--shared-expert-arena", str(Path(directory) / "experts")])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", choices=PROFILES, nargs="?", default="lookup16")
@@ -214,7 +243,38 @@ def main():
     parser.add_argument(
         "--policy", choices=POLICIES, help="One experimental chain3-observed variation"
     )
+    parser.add_argument("--reader", choices=["layers", "buffered", "direct"])
+    parser.add_argument(
+        "--reader-build", type=Path, help="Directory produced by build_reader.py"
+    )
+    parser.add_argument(
+        "--coupled", action="store_true", help="Sample MTP drafts with the target draw"
+    )
+    parser.add_argument(
+        "--retain-experts",
+        action="store_true",
+        help="Linux only. Keep 16.88 GiB in /dev/shm during idle unloads until this launcher exits.",
+    )
     opts = parser.parse_args()
+    if opts.retain_experts and (
+        opts.profile != "chain3-observed"
+        or opts.policy
+        or opts.reader
+        or opts.coupled
+        or opts.lab
+    ):
+        parser.error("Use --retain-experts alone with chain3-observed")
+
+    if bool(opts.reader) != bool(opts.reader_build):
+        parser.error("Use --reader with --reader-build")
+    if (opts.reader or opts.coupled) and (
+        opts.profile != "chain3-observed"
+        or opts.lab
+        or opts.policy
+        or (opts.coupled and opts.reader)
+    ):
+        parser.error("Choose one experiment on chain3-observed")
+
     if opts.policy and (opts.profile != "chain3-observed" or opts.lab):
         parser.error("Use --policy with unmodified chain3-observed weights")
     if opts.projection and not opts.lab:
@@ -222,11 +282,27 @@ def main():
     if opts.lab and opts.profile != "chain3-observed":
         parser.error("The projection experiment requires chain3-observed")
     strata, models = opts.strata.resolve(), opts.models.resolve()
-    with tempfile.TemporaryDirectory(prefix="qwen4-") as tmp:
+    with ExitStack() as stack, tempfile.TemporaryDirectory(prefix="qwen4-") as tmp:
         run = Path(tmp)
         if opts.profile == "chain3-short":
             link_short_head(models, run)
         config = profile(opts.profile, strata, models, run, opts.port)
+        if opts.retain_experts:
+            try:
+                retain_experts(config, stack)
+            except ValueError as exc:
+                parser.error(str(exc))
+        if opts.coupled:
+            config["args"].append("--coupled-draft")
+        if opts.reader:
+            try:
+                config["exe"] = str(verified_reader(opts.reader_build.resolve()))
+            except ValueError as exc:
+                parser.error(str(exc))
+            if opts.reader == "layers":
+                config["env"]["STRATA_DEFERRED_REGISTER"] = "1"
+            else:
+                config["env"]["STRATA_LAB_BLOCKS"] = opts.reader
         if opts.policy:
             apply_policy(config, opts.policy)
         if opts.lab:

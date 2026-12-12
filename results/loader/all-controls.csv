@@ -1,0 +1,8 @@
+profile,category,requests,decoded_tokens,decode_s,tok_s,wall_s,accept_pct,min_free_mib,starts,at_most_10s,min_s,max_s
+all control loads,mixed,135,21661,189.9264,114.05,258.639,76.3,760,17,11,6.825,13.372
+all control loads,edit,27,6912,47.4598,145.64,65.613,92.16,760,17,11,6.825,13.372
+all control loads,code,27,5184,50.8309,101.99,63.736,69.19,760,17,11,6.825,13.372
+all control loads,prose,27,4320,43.8479,98.52,57.978,59.21,760,17,11,6.825,13.372
+all control loads,table,27,4320,37.2064,116.11,51.126,77.62,760,17,11,6.825,13.372
+all control loads,short,27,925,10.5814,87.42,20.186,65.13,760,17,11,6.825,13.372
+all control loads,sampled,72,12806,119.315,107.33,162.788,70.99,,17,11,6.825,13.372

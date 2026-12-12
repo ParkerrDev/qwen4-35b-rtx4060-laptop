@@ -1,0 +1,2 @@
+{"case": "cold", "i": 0, "wall": 12.573, "prompt": 40, "cached": 0, "pms": 248.4, "out": 33, "dms": 335.0, "tps": 98.5, "draft": 27, "accepted": 20, "hash": "da4ea2a5506f26", "finish": "stop", "ok": true, "retained": false, "arena_bytes": 18121330704}
+{"case": "cold", "i": 0, "wall": 6.209, "prompt": 40, "cached": 0, "pms": 214.5, "out": 32, "dms": 298.7, "tps": 107.1, "draft": 27, "accepted": 19, "hash": "da4ea2a5506f26", "finish": "stop", "ok": true, "retained": true, "arena_bytes": 18121330704}
