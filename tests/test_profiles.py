@@ -37,7 +37,50 @@ class Profiles(unittest.TestCase):
             ]:
                 self.assertEqual(args[args.index(flag) + 1], value)
             self.assertIn("Q4_K_M-00002", args[args.index("--ple-gguf") + 1])
-            self.assertEqual(cfg["plan"]["spec"], 6 if name == "df6" else 2)
+            depth = {
+                "chain3-lazy": 3,
+                "chain3-observed": 3,
+                "df6": 6,
+                "chain3": 3,
+                "chain4": 4,
+                "chain3-v3": 3,
+                "chain3-short": 3,
+            }.get(name, 2)
+            self.assertEqual(cfg["plan"]["spec"], depth)
+            self.assertEqual(args[args.index("--spec") + 1], str(depth))
+
+    def test_chain_head(self):
+        reference = render("lookup16")
+        light = render("probeoff")
+        self.assertEqual(light.pop("env"), {"STRATA_PLE_PROBE": "0"})
+        self.assertEqual(reference, light)
+        for name, (directory, _) in serve.HEADS.items():
+            cfg = render(name)
+            args = cfg["args"]
+            path = Path(args[args.index("--mtp") + 1])
+            expected = (
+                Path("run/mtp-short")
+                if name == "chain3-short"
+                else Path("weights/qwen4-chaintuned") / directory
+            )
+            self.assertEqual(path, expected)
+            self.assertEqual(args[-4:], ["--spec-min-p", "0.35", "--mtp-q4", "all"])
+            if name == "chain3-observed":
+                self.assertEqual(cfg["env"].pop("STRATA_GEMM_WARM_STEP"), "0")
+            if name == "chain3-lazy":
+                self.assertEqual(cfg["env"].pop("STRATA_GEMM_WARM"), "0")
+            self.assertEqual(
+                cfg["env"], {"STRATA_PLE_PROBE": "0", "STRATA_ARENA_THREADS": "16"}
+            )
+            files = list(serve.required(cfg, Path("weights")))
+            self.assertEqual(sum(p.parent == path for p in files), 5)
+            self.assertFalse(any(p.parent.name == "mtp" for p in files))
+        self.assertFalse(
+            any(
+                "chaintuned" in str(p)
+                for p in serve.required(reference, Path("weights"))
+            )
+        )
 
     def test_benchmark_inputs(self):
         self.assertEqual(len(list(bench.tasks("warm"))), 18)

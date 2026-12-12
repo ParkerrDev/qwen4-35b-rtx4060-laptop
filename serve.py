@@ -9,7 +9,25 @@ from pathlib import Path
 from string import Template
 
 CONFIG = Path(__file__).resolve().parent / "config"
-PROFILES = ("lookup16", "original", "lookup12", "adaptive", "match6", "df6")
+HEADS = {
+    "chain2": ("strata-v5", 2),
+    "chain3": ("strata-v5", 3),
+    "chain4": ("strata-v5", 4),
+    "chain3-v3": ("strata", 3),
+    "chain3-short": ("strata-v5", 3),
+    "chain3-lazy": ("strata-v5", 3),
+    "chain3-observed": ("strata-v5", 3),
+}
+PROFILES = (
+    "lookup16",
+    "original",
+    "lookup12",
+    "adaptive",
+    "match6",
+    "df6",
+    "probeoff",
+    *HEADS,
+)
 DRAFT = "qwen4-dflash2-selq4.pack"
 
 
@@ -60,7 +78,40 @@ def profile(name, strata, models, run, port):
             ]
         )
         config["plan"].update(drafter="dflash2", spec=6)
+    elif name in HEADS:
+        directory, depth = HEADS[name]
+        mtp = models / "qwen4-chaintuned" / directory
+        if name == "chain3-short":
+            mtp = run / "mtp-short"
+        args[args.index("--mtp") + 1] = str(mtp)
+        args[args.index("--spec") + 1] = str(depth)
+        args.extend(["--spec-min-p", "0.35", "--mtp-q4", "all"])
+        config["plan"]["spec"] = depth
+        config["env"] = {"STRATA_PLE_PROBE": "0", "STRATA_ARENA_THREADS": "16"}
+        if name == "chain3-lazy":
+            config["env"]["STRATA_GEMM_WARM"] = "0"
+        if name == "chain3-observed":
+            config["env"]["STRATA_GEMM_WARM_STEP"] = "0"
+    elif name == "probeoff":
+        config["env"] = {"STRATA_PLE_PROBE": "0"}
     return config
+
+
+def link_short_head(models, run):
+    """Use the original vocabulary with the v5 projections and experts."""
+    dst = run / "mtp-short"
+    dst.mkdir()
+    for name in (
+        "dense.bin",
+        "dense.txt",
+        "experts.bin",
+        "experts.txt",
+        "draft_vocab.bin",
+    ):
+        source = models / "qwen4-chaintuned/strata-v5"
+        if name == "draft_vocab.bin":
+            source = models / "qwen4-35b-a3b-geode-q4i/mtp"
+        (dst / name).symlink_to((source / name).absolute())
 
 
 def required(config, models):
@@ -68,8 +119,24 @@ def required(config, models):
     yield strata / ".venv/bin/python"
     yield strata / "serve/server.py"
     yield Path(config["exe"])
-    for line in (CONFIG / "SHA256SUMS").read_text().splitlines():
-        yield models / line.split("  ", 1)[1]
+    args = config["args"]
+    mtp = Path(args[args.index("--mtp") + 1])
+    if mtp.name == "mtp-short":
+        for name in (
+            "dense.bin",
+            "dense.txt",
+            "experts.bin",
+            "experts.txt",
+            "draft_vocab.bin",
+        ):
+            yield mtp / name
+    for manifest in ("SHA256SUMS", "CHAIN-SHA256SUMS"):
+        for line in (CONFIG / manifest).read_text().splitlines():
+            file = models / line.split("  ", 1)[1]
+            if file.parent == mtp or (
+                manifest == "SHA256SUMS" and file.parent.name != "mtp"
+            ):
+                yield file
     if config["plan"]["drafter"] == "dflash2":
         yield models / DRAFT
 
@@ -89,6 +156,8 @@ def main():
     strata, models = opts.strata.resolve(), opts.models.resolve()
     with tempfile.TemporaryDirectory(prefix="qwen4-") as tmp:
         run = Path(tmp)
+        if opts.profile == "chain3-short":
+            link_short_head(models, run)
         config = profile(opts.profile, strata, models, run, opts.port)
         missing = [str(p) for p in required(config, models) if not p.is_file()]
         if missing:
@@ -98,7 +167,7 @@ def main():
                 parser.error(f"Missing execute permission for {path}")
         if opts.check:
             print(
-                f"{opts.profile} files found. Use config/SHA256SUMS to verify the model bytes."
+                f"{opts.profile} files found. Verify the model bytes with the applicable manifests in config/."
             )
             return
         cfg = run / "profile.json"

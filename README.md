@@ -2,13 +2,19 @@
 
 I ran **Qwen4-35B-A3B** on an 8 GB laptop GPU with 64 GB of system RAM. I kept a 131,072-token context and measured what changed when I deferred image loading and let Strata reuse longer stretches of text from the prompt.
 
+**129.82 tok/s across five tasks, with all three starts below 10 seconds.** The [second round](RETUNE.md) compares a self-distilled draft head and three kernel warmup strategies. On the same laptop, `chain3-observed` improved pooled decode speed by 7.8% over the 120.48 tok/s control. The first complete replies took 6.83 to 8.84 seconds after unloading. Minimum observed free VRAM fell to 760 MiB.
+
+[Second-round results](RETUNE.md) · [Run the new profiles](SETUP.md#test-a-chain-tuned-draft-head) · [Per-run CSV](results/retune/runs.csv) · [Pooled CSV](results/retune/pooled.csv)
+
+## First round with the original draft head
+
 **Cold text requests finished about five seconds sooner.** Repetitive edits decoded 19.6% faster. The mixed workload barely moved, and short answers and JSON slowed down.
 
 ![Warm decode speed by workload. Repetitive edits went from 145.3 to 173.7 tokens per second, and all five workloads together went from 118.9 to 120.0.](results/throughput.svg)
 
 [Full results](FINDINGS.md) · [Setup and reproduction](SETUP.md) · [Tuned profile](config/tuned.json) · [CSV](results/summary.csv) · [Raw trials](results/raw)
 
-## What I would use
+## Choosing between the two original profiles
 
 | Workload | Profile | Why |
 |:--|:--|:--|
@@ -26,6 +32,7 @@ Run this with Python 3.12 or newer. It checks the committed CSV and chart agains
 git clone https://github.com/ParkerrDev/qwen4-35b-rtx4060-laptop.git
 cd qwen4-35b-rtx4060-laptop
 python3 report.py
+python3 retune.py
 python3 -m unittest discover -s tests
 ```
 

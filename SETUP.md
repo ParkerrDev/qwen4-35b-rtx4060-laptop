@@ -64,7 +64,7 @@ Repeat with `python3 serve.py original` and separate output names. Restart betwe
 
 ## Alternative drafts
 
-The launcher also accepts `lookup12`, `adaptive`, `match6` and `df6`. Only `df6` requires another model. To repeat that experiment, get `config.json` and `model.safetensors` from [the tested RadixArk revision](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/tree/cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7) in `models/dflash2/`. Run the pinned fork's packer from the project root.
+The launcher also accepts `lookup12`, `adaptive`, `match6` and `df6`. Of these four profiles, only `df6` requires another model. To repeat that experiment, get `config.json` and `model.safetensors` from [the tested RadixArk revision](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/tree/cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7) in `models/dflash2/`. Run the pinned fork's packer from the project root.
 
 ```sh
 strata-nvfp4/.venv/bin/python strata-nvfp4/tools/dflash2_pack.py \
@@ -74,3 +74,27 @@ sha256sum models/qwen4-dflash2-selq4.pack
 ```
 
 The measured pack had SHA-256 `d6676db4a3979dc9ab930a7caec7c83928e9063f259180e05d90ca2d3b48e629`. The pack and the source weights are excluded from Git.
+
+## Test a chain-tuned draft head
+
+The [second round](RETUNE.md) keeps the Geode target, its sampling settings, vision support and the full 131,072-token context. After the base download, fetch the two draft heads from [the pinned ChainTuned snapshot](https://huggingface.co/zjj1993/Qwen4-35B-A3B-MTP-ChainTuned/tree/30ff672f8a998cc25b56a22bedf280125a090f41). The two directories together take about 1.04 GB with separate copies of the shared files.
+
+```sh
+./download.sh models chain
+python3 serve.py chain3 --check
+python3 serve.py chain3
+```
+
+Run the cold, warm, checks and sampled commands in section 4 in another terminal, with a fresh output path for each run. Run `python3 serve.py chain3-observed` to warm previously recorded shapes or `python3 serve.py chain3-lazy` to defer that work. Use `python3 bench.py holdout` for the additional twelve tests. To compare with the original draft layer, restart the server with `python3 serve.py lookup16`. The optional `probeoff` profile uses the base files alone and skips the startup diagnostic for direct reads. Keep the diagnostic on unfamiliar storage.
+
+| Profile | Draft head | Max drafts | Distinguishing setting |
+| :--- | :--- | ---: | :--- |
+| `chain2` | v5 | 2 | Same depth as lookup16 |
+| `chain3` | v5 | 3 | Published draft vocabulary |
+| `chain4` | v5 | 4 | Longer speculation |
+| `chain3-v3` | v3 | 3 | Earlier head |
+| `chain3-short` | v5 | 3 | Original Geode draft vocabulary via temporary links |
+| `chain3-lazy` | v5 | 3 | Skip prompt matrix kernel warmup |
+| `chain3-observed` | v5 | 3 | Warm the recorded matrix shapes without expanding the set |
+
+All seven set `--mtp-q4 all --spec-min-p 0.35`, use 16 expert readers and omit the direct-read speed diagnostic. The original auto-tuned PCIe policy remains on. Download verification uses [the additional SHA-256 manifest](config/CHAIN-SHA256SUMS). No model weights are in this repository.

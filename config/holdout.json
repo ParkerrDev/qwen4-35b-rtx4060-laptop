@@ -1,0 +1,97 @@
+[
+  {
+    "name": "bag-count",
+    "prompt": "Return only the integer result of 23 times 14 minus 18.",
+    "expected": "304",
+    "limit": 240,
+    "test": "exact"
+  },
+  {
+    "name": "packing",
+    "prompt": "Boxes each fit 12 cans. What is the minimum number of boxes needed for 53 cans? Reply with just the integer.",
+    "expected": "5",
+    "limit": 240,
+    "test": "exact"
+  },
+  {
+    "name": "signed",
+    "prompt": "Compute (-9) + 4 * 7 - 11. Return the number alone.",
+    "expected": "8",
+    "limit": 240,
+    "test": "exact"
+  },
+  {
+    "name": "filter",
+    "prompt": "Keep positive even values from [-2,0,1,2,6,5,6] in their original order. Output a JSON array only.",
+    "expected": [
+      2,
+      6,
+      6
+    ],
+    "limit": 240,
+    "test": "json"
+  },
+  {
+    "name": "sort",
+    "prompt": "Return the following keys in ascending ASCII order as a JSON array with no commentary: k2, k10, J1, a.",
+    "expected": [
+      "J1",
+      "a",
+      "k10",
+      "k2"
+    ],
+    "limit": 240,
+    "test": "json"
+  },
+  {
+    "name": "object",
+    "prompt": "From ticket 830 closed, ticket 920 pending, ticket 104 closed, return only a JSON object with key pending and a numeric ticket id as value.",
+    "expected": {
+      "pending": 920
+    },
+    "limit": 240,
+    "test": "json"
+  },
+  {
+    "name": "spanish",
+    "prompt": "Devuelve solo el código de la caja verde. Roja: WX3, verde: AW7, azul: TT2.",
+    "expected": "AW7",
+    "limit": 240,
+    "test": "exact"
+  },
+  {
+    "name": "francais",
+    "prompt": "Réponds uniquement par le nom de la ville où se trouve la tour Eiffel.",
+    "expected": "Paris",
+    "limit": 240,
+    "test": "exact"
+  },
+  {
+    "name": "chinese",
+    "prompt": "请只输出蓝色标签的代码，不要解释。红色为 Z9，蓝色为 T4，黑色为 P3。",
+    "expected": "T4",
+    "limit": 240,
+    "test": "exact"
+  },
+  {
+    "name": "roundtrip",
+    "prompt": "Reverse this ASCII string character by character. Output only the result: AB39cd",
+    "expected": "dc93BA",
+    "limit": 240,
+    "test": "exact"
+  },
+  {
+    "name": "refactor",
+    "prompt": "Change only addition to multiplication in the Python function below. Return just the function.\ndef cost(a, b):\n    return a + b",
+    "expected": "def cost(a, b):\n    return a * b",
+    "limit": 240,
+    "test": "python"
+  },
+  {
+    "name": "rename",
+    "prompt": "In the following Python code rename the local parameter x to price and leave all else intact. Return only Python.\ndef total(x, tax):\n    return x * (1 + tax)",
+    "expected": "def total(price, tax):\n    return price * (1 + tax)",
+    "limit": 240,
+    "test": "python"
+  }
+]

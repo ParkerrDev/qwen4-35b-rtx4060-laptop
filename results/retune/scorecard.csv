@@ -1,0 +1,6 @@
+profile,full_sampled_suites,balanced_index,weakest_ratio_pct,cold_median_s,cold_max_s,eligible
+lookup16,6,100.0,100.0,9.505,13.218,False
+chain3,2,100.29,93.29,10.083,10.14,False
+chain3-short,2,91.26,81.96,12.3395,16.732,False
+chain3-lazy,3,106.87,102.85,7.474,8.234,True
+chain3-observed,3,108.13,103.87,8.272,8.843,True

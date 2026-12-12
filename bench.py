@@ -114,8 +114,9 @@ def tasks(group):
         yield from sampled()
     elif group == "cold":
         yield "cold", 0, COLD, 90, {"reasoning_effort": "low"}
-    elif group == "checks":
-        for c in json.loads(CHECKS.read_text()):
+    elif group in ("checks", "holdout"):
+        path = CHECKS if group == "checks" else CHECKS.with_name("holdout.json")
+        for c in json.loads(path.read_text()):
             yield c["name"], 0, c["prompt"], c["limit"], {"reasoning_effort": "low"}, c
     elif group == "long":
         for name in ("recall950", "recall2100", "tool", "image", "recall7900", "tool"):
@@ -127,7 +128,17 @@ def tasks(group):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
-        "suite", choices=["cold", "warm", "sampled", "checks", "long", "image", "tool"]
+        "suite",
+        choices=[
+            "cold",
+            "warm",
+            "sampled",
+            "checks",
+            "holdout",
+            "long",
+            "image",
+            "tool",
+        ],
     )
     p.add_argument("--port", type=int, default=8082)
     p.add_argument(
