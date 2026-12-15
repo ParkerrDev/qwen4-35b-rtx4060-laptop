@@ -1,6 +1,10 @@
 # Qwen4 35B on an RTX 4060 Laptop
 
-I ran **Qwen4-35B-A3B** on an 8 GB laptop GPU with 64 GB of system RAM. I kept a 131,072-token context and measured what changed when I deferred image loading and let Strata reuse longer stretches of text from the prompt.
+I ran Qwen4-35B-A3B on an 8 GB laptop GPU with 64 GB of system RAM and a 131,072-token context. Could it answer in under ten seconds with the expert file out of cache?
+
+[![First replies for four matched pairs of cold starts cross the ten-second target twice with deferred setup](docs/demo.webp)](results/windows/runs.csv)
+
+[Eight individual runs](results/windows/runs.csv) · [Windows test method](WINDOWS.md)
 
 **Two of four storage-cold tests finished below ten seconds** when I [deferred speculative verification setup](WINDOWS.md). The first replies took 9.742 to 12.634 seconds with the expert file fully evicted. The four matched controls took 10.408 to 13.490 seconds. Both versions passed the same 17 of 20 answer checks. The new option stays off because it missed the speed target twice and showed no consistent throughput gain.
 
